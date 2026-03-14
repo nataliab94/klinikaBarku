@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinika Barku — Centrum Medyczne Brzóska</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #3a6b35;
+      --green-mid:    #6a9e5f;
+      --green-soft:   #a8c89e;
+      --green-pale:   #d4e8cc;
+      --green-mist:   #eaf3e5;
+      --green-frost:  #f3f9f0;
+      --white:        #ffffff;
+      --text-dark:    #2e3d2e;
+      --text-mid:     #5a7055;
+      --text-light:   #8aaa82;
+      --warm-white:   #fafdf8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ══ HEADER ══ */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 0 5%;
+    }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--green-mist);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--green-pale);
+    }
+
+    .logo-icon svg { width: 22px; height: 22px; }
+
+    .logo-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--green-deep); line-height: 1.2; }
+    .logo-sub { font-size: 0.65rem; font-weight: 400; color: var(--text-light); letter-spacing: 1.5px; text-transform: uppercase; }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+
+    nav a {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--text-mid); text-decoration: none;
+      padding: 7px 14px; border-radius: 20px;
+      transition: all 0.25s;
+    }
+    nav a:hover { background: var(--green-mist); color: var(--green-deep); }
+
+    .nav-cta {
+      background: var(--green-deep) !important; color: white !important;
+      padding: 9px 22px !important; border-radius: 24px !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--green-mid) !important; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(58,107,53,0.3) !important; }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--green-deep); border-radius: 2px; }
+
+    /* ══ HERO ══ */
+    .hero {
+      background: var(--green-frost);
+      padding: 70px 5% 64px;
+      position: relative; overflow: hidden;
+    }
+
+    .leaf-deco {
+      position: absolute; pointer-events: none; opacity: 0.13;
+    }
+    .leaf-tl { top: -30px; left: -30px; width: 280px; transform: rotate(-15deg); }
+    .leaf-br { bottom: -40px; right: -20px; width: 240px; transform: rotate(165deg); }
+
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+      max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-pale); color: var(--green-deep);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero-badge-dot { width: 7px; height: 7px; background: var(--green-mid); border-radius: 50%; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.9rem); font-weight: 600;
+      line-height: 1.25; color: var(--text-dark); margin-bottom: 18px;
+    }
+    .hero-title em { font-style: italic; color: var(--green-deep); }
+
+    .hero-desc {
+      font-size: 1rem; font-weight: 400; line-height: 1.8;
+      color: var(--text-mid); margin-bottom: 32px; max-width: 460px;
+    }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-deep); color: white;
+      font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 600;
+      padding: 13px 26px; border-radius: 28px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.3s; box-shadow: 0 4px 18px rgba(58,107,53,0.2);
+    }
+    .btn-main:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(58,107,53,0.3); }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; color: var(--green-deep);
+      font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 600;
+      padding: 13px 26px; border-radius: 28px;
+      text-decoration: none; border: 2px solid var(--green-pale); cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-soft:hover { border-color: var(--green-soft); background: var(--green-mist); }
+
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+
+    .trust-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--green-deep); line-height: 1; }
+    .trust-label { font-size: 0.76rem; color: var(--text-mid); line-height: 1.3; }
+    .trust-divider { width: 1px; height: 34px; background: var(--green-pale); }
+
+    .hero-card {
+      background: white; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 12px 44px rgba(58,107,53,0.1);
+    }
+
+    .hero-card-img {
+      width: 100%; aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--green-pale), var(--green-soft));
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hero-card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-card-placeholder { text-align: center; color: var(--green-deep); padding: 32px; }
+    .hero-card-placeholder svg { width: 64px; height: 64px; opacity: 0.35; }
+    .hero-card-placeholder p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--green-deep); margin-top: 10px; opacity: 0.55; }
+
+    .hero-card-body { padding: 22px 26px; }
+    .hero-card-tag {
+      display: inline-block; background: var(--green-mist); color: var(--green-deep);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 10px; margin-bottom: 10px;
+    }
+    .hero-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text-dark); margin-bottom: 7px; }
+    .hero-card-body p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; }
+    .hero-card-link { display: inline-flex; align-items: center; gap: 6px; color: var(--green-deep); font-size: 0.82rem; font-weight: 600; text-decoration: none; margin-top: 12px; transition: gap 0.25s; }
+    .hero-card-link:hover { gap: 10px; }
+
+    /* ══ SECTIONS ══ */
+    .section { padding: 76px 5%; max-width: 1300px; margin: 0 auto; }
+    .section-wide { padding: 76px 5%; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green-mid); margin-bottom: 10px;
+    }
+    .section-tag::before { content: ''; width: 18px; height: 2px; background: var(--green-soft); border-radius: 2px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 600;
+      color: var(--text-dark); line-height: 1.3; margin-bottom: 12px;
+    }
+    .section-title em { font-style: italic; color: var(--green-deep); }
+
+    .section-lead { font-size: 0.97rem; color: var(--text-mid); line-height: 1.8; max-width: 560px; margin-bottom: 44px; }
+
+    /* ══ USŁUGI ══ */
+    .services-bg { background: var(--green-frost); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .service-card {
+      background: white; border-radius: 18px; padding: 30px 26px;
+      border: 1.5px solid var(--green-pale); transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-soft), var(--green-mid));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(58,107,53,0.1); border-color: var(--green-soft); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 50px; height: 50px; background: var(--green-mist); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      transition: background 0.3s;
+    }
+    .service-card:hover .service-icon { background: var(--green-pale); }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+
+    .service-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 9px; }
+    .service-desc { font-size: 0.86rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+    .service-link { font-size: 0.78rem; font-weight: 600; color: var(--green-deep); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: gap 0.25s; }
+    .service-link:hover { gap: 9px; }
+
+    /* ══ OBJAWY ══ */
+    .symptoms-bg { background: white; }
+
+    .symptoms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+    .symptom-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .symptom-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--green-frost); border-radius: 12px; padding: 14px 18px;
+      border: 1.5px solid var(--green-pale); transition: all 0.25s;
+    }
+    .symptom-item:hover { border-color: var(--green-soft); background: var(--green-mist); }
+    .symptom-dot { width: 9px; height: 9px; min-width: 9px; background: var(--green-mid); border-radius: 50%; }
+    .symptom-text { font-size: 0.9rem; color: var(--text-dark); }
+
+    .cta-box {
+      background: var(--green-deep); border-radius: 22px; padding: 42px 36px;
+      color: white; text-align: center;
+    }
+    .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; margin-bottom: 14px; line-height: 1.35; }
+    .cta-box p { font-size: 0.9rem; line-height: 1.75; opacity: 0.78; margin-bottom: 26px; }
+
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; color: var(--green-deep);
+      font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700;
+      padding: 12px 24px; border-radius: 24px; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-white:hover { background: var(--green-pale); transform: translateY(-2px); }
+
+    /* ══ O NAS ══ */
+    .onas-bg { background: var(--warm-white); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 66px; align-items: center; }
+
+    .about-visual { position: relative; }
+
+    .about-main-photo {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--green-pale), var(--green-soft));
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 14px 44px rgba(58,107,53,0.12);
+    }
+    .about-main-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-ph {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+    }
+    .about-ph svg { width: 70px; height: 70px; opacity: 0.28; fill: var(--green-deep); }
+    .about-ph p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--green-deep); opacity: 0.45; }
+
+    .about-float-badge {
+      position: absolute; top: 22px; left: -18px;
+      background: white; border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 8px 28px rgba(58,107,53,0.13);
+      display: flex; align-items: center; gap: 10px;
+      border: 1.5px solid var(--green-pale);
+    }
+    .about-float-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--green-deep); line-height: 1; }
+    .about-float-text { font-size: 0.72rem; color: var(--text-mid); line-height: 1.3; }
+
+    .about-leaf-circle {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 110px; height: 110px;
+      background: var(--green-mist); border-radius: 50%; border: 7px solid white;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(58,107,53,0.1);
+    }
+    .about-leaf-circle svg { width: 52px; height: 52px; opacity: 0.3; }
+
+    .about-text { font-size: 0.94rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 22px; }
+
+    .about-checks { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 32px; }
+    .about-checks li { display: flex; align-items: flex-start; gap: 11px; font-size: 0.9rem; color: var(--text-mid); line-height: 1.55; }
+    .check-icon {
+      width: 20px; height: 20px; min-width: 20px;
+      background: var(--green-pale); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .check-icon svg { width: 11px; height: 11px; stroke: var(--green-deep); fill: none; stroke-width: 2.5; }
+
+    /* ══ ZESPÓŁ ══ */
+    .team-bg { background: var(--green-frost); }
+
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    .team-card {
+      background: white; border-radius: 22px; overflow: hidden;
+      border: 1.5px solid var(--green-pale); display: flex;
+      transition: all 0.3s;
+    }
+    .team-card:hover { box-shadow: 0 12px 36px rgba(58,107,53,0.1); transform: translateY(-3px); }
+
+    .team-photo {
+      width: 145px; min-width: 145px;
+      background: linear-gradient(160deg, var(--green-mist), var(--green-pale));
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-photo-ph { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px; }
+    .team-photo-ph svg { width: 50px; height: 50px; fill: rgba(58,107,53,0.2); }
+    .team-photo-ph span { font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); text-align: center; }
+
+    .team-info { padding: 22px 22px; display: flex; flex-direction: column; justify-content: center; }
+    .team-spec { display: inline-block; background: var(--green-mist); color: var(--green-deep); font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; margin-bottom: 8px; }
+    .team-name { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 600; color: var(--text-dark); margin-bottom: 7px; }
+    .team-bio { font-size: 0.82rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ══ CENNIK ══ */
+    .pricing-bg { background: white; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .price-card {
+      background: var(--green-frost); border-radius: 20px; padding: 34px 28px;
+      border: 1.5px solid var(--green-pale); transition: all 0.3s;
+    }
+    .price-card:hover { box-shadow: 0 12px 38px rgba(58,107,53,0.1); transform: translateY(-4px); }
+
+    .price-card.featured { background: var(--green-deep); border-color: transparent; }
+
+    .price-card-icon {
+      width: 48px; height: 48px; background: var(--green-pale); border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    }
+    .price-card.featured .price-card-icon { background: rgba(255,255,255,0.13); }
+    .price-card-icon svg { width: 22px; height: 22px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+    .price-card.featured .price-card-icon svg { stroke: rgba(255,255,255,0.8); }
+
+    .price-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 5px; }
+    .price-card.featured .price-tag { color: rgba(255,255,255,0.5); }
+
+    .price-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: var(--text-dark); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1.5px solid var(--green-pale); }
+    .price-card.featured .price-title { color: white; border-color: rgba(255,255,255,0.12); }
+
+    .price-list { list-style: none; display: flex; flex-direction: column; }
+
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(212,232,204,0.6); gap: 10px; }
+    .price-row:last-child { border-bottom: none; }
+    .price-card.featured .price-row { border-color: rgba(255,255,255,0.07); }
+
+    .price-sn { font-size: 0.84rem; color: var(--text-mid); flex: 1; }
+    .price-card.featured .price-sn { color: rgba(255,255,255,0.72); }
+
+    .price-amount { font-size: 0.84rem; font-weight: 700; color: var(--green-deep); white-space: nowrap; }
+    .price-card.featured .price-amount { color: var(--green-pale); }
+
+    .price-note { font-size: 0.74rem; color: var(--text-light); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--green-pale); line-height: 1.55; }
+    .price-card.featured .price-note { color: rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.08); }
+
+    /* ══ KONTAKT ══ */
+    .kontakt-bg { background: var(--green-frost); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 44px; align-items: start; }
+
+    .contact-info {
+      background: var(--green-deep); border-radius: 22px; padding: 40px 32px; color: white;
+    }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; margin-bottom: 10px; }
+    .contact-info > p { font-size: 0.88rem; opacity: 0.72; line-height: 1.75; margin-bottom: 28px; }
+
+    .ci-list { display: flex; flex-direction: column; gap: 18px; }
+
+    .ci-item { display: flex; align-items: flex-start; gap: 13px; }
+
+    .ci-icon-wrap {
+      width: 38px; height: 38px; min-width: 38px;
+      background: rgba(255,255,255,0.1); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; transition: background 0.25s;
+    }
+    .ci-item:hover .ci-icon-wrap { background: rgba(255,255,255,0.18); }
+    .ci-icon-wrap svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.85); fill: none; stroke-width: 1.8; }
+
+    .ci-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green-soft); margin-bottom: 3px; }
+    .ci-value { font-size: 0.9rem; color: white; text-decoration: none; }
+    .ci-value:hover { color: var(--green-pale); }
+
+    .hours-box { background: rgba(255,255,255,0.07); border-radius: 13px; padding: 16px 18px; margin-top: 22px; }
+    .hours-box h4 { font-size: 0.67rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green-soft); margin-bottom: 10px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.83rem; padding: 5px 0; opacity: 0.75; }
+    .hours-row:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    .contact-form {
+      background: white; border-radius: 22px; padding: 40px 34px;
+      border: 1.5px solid var(--green-pale); box-shadow: 0 6px 24px rgba(58,107,53,0.06);
+    }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .contact-form > p { font-size: 0.86rem; color: var(--text-mid); margin-bottom: 26px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-full { grid-column: 1 / -1; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-mid); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--green-frost); border: 1.5px solid var(--green-pale);
+      border-radius: 10px; padding: 10px 14px;
+      font-family: 'Nunito', sans-serif; font-size: 0.88rem; color: var(--text-dark);
+      outline: none; transition: all 0.25s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--green-soft); background: white; box-shadow: 0 0 0 3px rgba(168,200,158,0.2);
+    }
+    .form-group textarea { min-height: 88px; resize: vertical; }
+
+    /* ══ FOOTER ══ */
+    footer { background: var(--green-deep); color: white; padding: 56px 5% 32px; }
+
+    .footer-top {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 26px;
+    }
+
+    .footer-brand-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-brand-logo .logo-icon { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+
+    .footer-desc { font-size: 0.86rem; line-height: 1.75; color: rgba(255,255,255,0.5); margin-bottom: 20px; max-width: 270px; }
+
+    .footer-social { display: flex; gap: 9px; }
+    .social-btn {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.1); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: rgba(255,255,255,0.65); font-size: 0.7rem; font-weight: 600;
+      transition: all 0.25s;
+    }
+    .social-btn:hover { background: var(--green-mid); color: white; transform: translateY(-2px); }
+
+    .footer-col h4 { font-size: 0.67rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green-soft); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: 0.84rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.25s; }
+    .footer-col ul a:hover { color: white; }
+
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.22); }
+
+    /* ══ REVEAL ══ */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══ MOBILE MENU ══ */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: white; z-index: 200;
+      flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: var(--text-dark); text-decoration: none; transition: color 0.25s; }
+    .mobile-menu a:hover { color: var(--green-deep); }
+    .mobile-close { position: absolute; top: 22px; right: 26px; background: none; border: none; font-size: 1.5rem; color: var(--text-mid); cursor: pointer; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1024px) {
+      .hero-inner, .about-grid { gap: 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { max-width: 420px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { max-width: 380px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .symptoms-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .team-card { flex-direction: column; }
+      .team-photo { width: 100%; min-width: auto; height: 160px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero { padding: 52px 5% 40px; }
+      .section, .section-wide { padding: 56px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#uslugi" onclick="document.getElementById('mobileMenu').classList.remove('open')">Usługi</a>
+  <a href="#onas" onclick="document.getElementById('mobileMenu').classList.remove('open')">O nas</a>
+  <a href="#zespol" onclick="document.getElementById('mobileMenu').classList.remove('open')">Zespół</a>
+  <a href="#cennik" onclick="document.getElementById('mobileMenu').classList.remove('open')">Cennik</a>
+  <a href="#kontakt" onclick="document.getElementById('mobileMenu').classList.remove('open')">Kontakt</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 5C20 5 33 10 33 22C33 31 27 36 20 36C13 36 7 31 7 22C7 10 20 5 20 5Z" fill="#a8c89e"/>
+          <path d="M20 35L20 14" stroke="#3a6b35" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M20 22L13 15" stroke="#3a6b35" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M20 27L27 20" stroke="#3a6b35" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">Klinika Barku</div>
+        <div class="logo-sub">Centrum Medyczne Brzóska</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#uslugi">Usługi</a>
+      <a href="#onas">O nas</a>
+      <a href="#zespol">Zespół</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#kontakt" class="nav-cta">Umów wizytę</a>
+    </nav>
+
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!-- Leaf decorations -->
+  <svg class="leaf-deco leaf-tl" viewBox="0 0 200 300" fill="none">
+    <path d="M100 280C100 280 20 220 10 140C0 60 60 10 110 30C160 50 180 120 160 190C140 260 100 280 100 280Z" fill="#6a9e5f"/>
+    <path d="M100 280L120 130" stroke="#3a6b35" stroke-width="2"/>
+    <path d="M110 200L70 160" stroke="#3a6b35" stroke-width="1.5"/>
+    <path d="M120 160L155 130" stroke="#3a6b35" stroke-width="1.5"/>
+  </svg>
+  <svg class="leaf-deco leaf-br" viewBox="0 0 200 300" fill="none">
+    <path d="M100 280C100 280 20 220 10 140C0 60 60 10 110 30C160 50 180 120 160 190C140 260 100 280 100 280Z" fill="#6a9e5f"/>
+    <path d="M100 280L120 130" stroke="#3a6b35" stroke-width="2"/>
+    <path d="M110 200L70 160" stroke="#3a6b35" stroke-width="1.5"/>
+    <path d="M120 160L155 130" stroke="#3a6b35" stroke-width="1.5"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Centrum Medyczne Brzóska</div>
+      <h1 class="hero-title">Specjalistyczna<br>opieka nad <em>Twoim barkiem</em></h1>
+      <p class="hero-desc">
+        Klinika Barku to miejsce, gdzie doświadczenie spotyka się z najnowszymi technikami artroskopowymi. Leczymy ból, przywracamy sprawność — z troską o każdego pacjenta.
+      </p>
+      <div class="hero-buttons">
+        <a href="#kontakt" class="btn-main">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Umów wizytę
+        </a>
+        <a href="#uslugi" class="btn-soft">Nasze usługi →</a>
+      </div>
+     <div class="hero-trust">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;background:var(--green-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:600;color:var(--text-dark);line-height:1.2;">dr hab. n. med. Roman Brzóska</div>
+            <div style="font-size:0.74rem;color:var(--text-mid);margin-top:3px;">Specjalista ortopedii i traumatologii</div>
+          </div>
+        </div>
+        <div class="trust-divider"></div>
+        <div>
+          <div class="trust-num" style="font-size:1.1rem;">Ortopedia</div>
+          <div class="trust-label">i traumatologia</div>
+        </div>
+        <div class="trust-divider"></div>
+        <div>
+          <div class="trust-num" style="font-size:1.1rem;">Chirurgia</div>
+          <div class="trust-label">artroskopowa</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-card">
+        <div class="hero-card-img">
+          <!-- <img src="./images/klinika.png" alt="Wnętrze kliniki"> -->
+          <div class="hero-card-placeholder">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="16" width="48" height="40" rx="3" stroke="#6a9e5f" stroke-width="1.8" fill="rgba(168,200,158,0.2)"/>
+              <line x1="8" y1="28" x2="56" y2="28" stroke="#6a9e5f" stroke-width="1.5"/>
+              <circle cx="32" cy="8" r="7" stroke="#6a9e5f" stroke-width="1.8" fill="rgba(168,200,158,0.2)"/>
+              <line x1="32" y1="15" x2="32" y2="16" stroke="#6a9e5f" stroke-width="1.8"/>
+              <rect x="22" y="36" width="8" height="20" rx="1" fill="rgba(168,200,158,0.3)" stroke="#6a9e5f" stroke-width="1.2"/>
+              <rect x="34" y="42" width="14" height="14" rx="1" fill="rgba(168,200,158,0.3)" stroke="#6a9e5f" stroke-width="1.2"/>
+            </svg>
+            <p>Wnętrze kliniki</p>
+          </div>
+        </div>
+        <div class="hero-card-body">
+          <span class="hero-card-tag">✓ Już otwarte!</span>
+          <h3>Nowoczesna klinika w Bielsku-Białej</h3>
+          <p>Przyjazne wnętrze, zaawansowany sprzęt i doświadczony zespół specjalistów gotowy Ci pomóc.</p>
+          <a href="#onas" class="hero-card-link">Poznaj nas →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<div class="services-bg" id="uslugi">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-tag">Nasze usługi</p>
+      <h2 class="section-title">Kompleksowe leczenie <em>stawu barkowego</em></h2>
+      <p class="section-lead">Od pierwszej konsultacji przez precyzyjną operację aż po rehabilitację — wszystko w jednym miejscu, z pełnym zaangażowaniem naszego zespołu.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="service-name">Konsultacja ortopedyczna</h3>
+        <p class="service-desc">Szczegółowa ocena kliniczna z badaniem fizykalnym i analizą badań obrazowych. Razem dobieramy najlepszą ścieżkę leczenia.</p>
+        <a href="#kontakt" class="service-link">Umów się →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3 class="service-name">Artroskopia barku</h3>
+        <p class="service-desc">Minimalnie inwazyjna chirurgia z użyciem kamer artroskopowych. Mniejszy ból, krótszy pobyt w szpitalu i szybszy powrót do aktywności.</p>
+        <a href="#kontakt" class="service-link">Dowiedz się więcej →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+        <h3 class="service-name">Rekonstrukcja stożka rotatorów</h3>
+        <p class="service-desc">Operacyjna naprawa uszkodzonych ścięgien odpowiedzialnych za ruch barku. Przywracamy pełny zakres ruchu i siłę mięśniową.</p>
+        <a href="#kontakt" class="service-link">Umów się →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <h3 class="service-name">Leczenie niestabilności barku</h3>
+        <p class="service-desc">Korekcja nawykowych zwichnięć metodami Bankart i Latarjet. Skuteczna stabilizacja stawu z powrotem do pełnej aktywności fizycznej.</p>
+        <a href="#kontakt" class="service-link">Umów się →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg></div>
+        <h3 class="service-name">Endoprotezoplastyka</h3>
+        <p class="service-desc">Implantacja nowoczesnych protez przy zaawansowanych zmianach zwyrodnieniowych. Sprawdzone metody, trwałe efekty i ulga od bólu.</p>
+        <a href="#kontakt" class="service-link">Dowiedz się więcej →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3 class="service-name">Fizjoterapia i rehabilitacja</h3>
+        <p class="service-desc">Indywidualny program ćwiczeń i zabiegów fizjoterapeutycznych. Kompleksowa opieka pooperacyjna gwarantująca szybki powrót do sprawności.</p>
+        <a href="#kontakt" class="service-link">Umów się →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOLI CIĘ BARK -->
+<div class="symptoms-bg" id="objawy">
+  <div class="section">
+    <div class="symptoms-grid">
+      <div>
+        <div class="reveal">
+          <p class="section-tag">Kiedy do nas przyjść?</p>
+          <h2 class="section-title">Boli Cię bark? <em>To może nie być zwykłe przeciążenie</em></h2>
+          <p class="section-lead" style="margin-bottom:26px;">Wczesna diagnostyka często pozwala uniknąć operacji. Rozpoznajemy pierwsze objawy, które wymagają konsultacji:</p>
+        </div>
+        <ul class="symptom-list reveal">
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Uczucie „blokowania" podczas ubierania się lub sięgania do góry</span></li>
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Ból barku przy podnoszeniu ręki lub noszeniu cięższych rzeczy</span></li>
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Dyskomfort lub ból barku w nocy, utrudniający spokojny sen</span></li>
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Przeszywający ból po urazie, upadku lub gwałtownym ruchu</span></li>
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Osłabienie siły w ramieniu lub trudności z codzienną aktywnością</span></li>
+          <li class="symptom-item"><div class="symptom-dot"></div><span class="symptom-text">Nawracające zwichnięcia lub poczucie niestabilności stawu</span></li>
+        </ul>
+      </div>
+
+      <div class="cta-box reveal">
+        <div style="font-size:3rem;margin-bottom:16px;">🌿</div>
+        <h3>Nie czekaj na pogorszenie — działaj już dziś</h3>
+        <p>Nasz specjalista oceni Twój bark i dobierze najlepszą metodę leczenia. </p>
+        <a href="#kontakt" class="btn-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Umów konsultację
+        </a>
+        <p style="font-size:0.76rem;opacity:0.45;margin-top:12px;margin-bottom:0;">Odpowiadamy w ciągu 24 godzin roboczych</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O NAS -->
+<div class="onas-bg" id="onas">
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-photo">
+          <!-- <img src="./images/klinika.png" alt="Klinika Barku"> -->
+          <div class="about-ph">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 5C40 5 70 18 70 42C70 62 57 75 40 75C23 75 10 62 10 42C10 18 40 5 40 5Z"/><line x1="40" y1="74" x2="40" y2="28" stroke="white" stroke-width="2.5"/><line x1="40" y1="48" x2="24" y2="32" stroke="white" stroke-width="2"/><line x1="40" y1="58" x2="56" y2="42" stroke="white" stroke-width="2"/></svg>
+            <p>Zdjęcie kliniki</p>
+          </div>
+        </div>
+        <div class="about-float-badge">
+          <div class="about-float-num">15+</div>
+          <div class="about-float-text">lat w chirurgii<br>barku</div>
+        </div>
+        <div class="about-leaf-circle">
+          <svg viewBox="0 0 80 80" fill="none">
+            <path d="M40 5C40 5 70 18 70 42C70 62 57 75 40 75C23 75 10 62 10 42C10 18 40 5 40 5Z" fill="#a8c89e"/>
+            <path d="M40 74L40 25" stroke="#3a6b35" stroke-width="2.5"/>
+            <path d="M40 46L24 30" stroke="#3a6b35" stroke-width="2"/>
+            <path d="M40 58L56 42" stroke="#3a6b35" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="section-tag">O klinice</p>
+        <h2 class="section-title">Klinika Barku — <em>Centrum Medyczne Brzóska</em></h2>
+        <p class="about-text">
+          Jesteśmy wyspecjalizowaną kliniką zajmującą się wyłącznie schorzeniami stawu barkowego. Nasza misja to precyzyjna diagnostyka, skuteczne leczenie i pełne wsparcie pacjenta — od pierwszej wizyty aż po powrót do aktywności.
+        </p>
+        <p class="about-text">
+          Klinikę tworzy dr hab. n. med. Roman Brzóska — jeden z czołowych chirurgów barku w Polsce — wraz z doświadczonym zespołem fizjoterapeutów. Stawiamy na indywidualne podejście, rzetelną komunikację i realną troskę na każdym etapie leczenia.
+        </p>
+        <ul class="about-checks">
+          <li>
+            <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>
+            <span>Jedyna w Polsce klinika skupiona wyłącznie na barku — maksymalna specjalizacja to gwarancja jakości</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>
+            <span>Nowoczesny sprzęt artroskopowy i fizjoterapia — wszystko pod jednym dachem</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>
+            <span>Szybki dostęp — terminy konsultacji dostępne nawet w ciągu kilku dni</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>
+            <span>Pełna przejrzystość kosztów i jasna komunikacja na każdym etapie</span>
+          </li>
+        </ul>
+        <a href="#kontakt" class="btn-main">Umów pierwszą wizytę</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ZESPÓŁ -->
+<div class="team-bg" id="zespol">
+  <div class="section">
+    <div class="reveal" style="margin-bottom:38px">
+      <p class="section-tag">Nasz zespół</p>
+      <h2 class="section-title">Specjaliści, którym <em>możesz zaufać</em></h2>
+      <p class="section-lead">Nasz zespół to lekarze z pasją i wieloletnim doświadczeniem. Każdy pacjent otrzymuje pełne zaangażowanie i indywidualną opiekę.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <!-- <img src="./images/brzóska.jpg" alt="dr hab. Roman Brzóska"> -->
+          <div class="team-photo-ph">
+            <svg viewBox="0 0 80 80"><circle cx="40" cy="28" r="18" fill="rgba(58,107,53,0.25)"/><path d="M10 76 Q10 54 40 54 Q70 54 70 76" fill="rgba(58,107,53,0.15)"/></svg>
+            <span>Zdjęcie lekarza</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <span class="team-spec">Ortopedia barku</span>
+          <h3 class="team-name">dr hab. n. med. Roman Brzóska</h3>
+          <p class="team-bio">Specjalizuje się w chirurgii artroskopowej barku, w tym w leczeniu urazów sportowych.
+
+Prezydent sekcji barkowej Europejskiego Stowarzyszenia Ortopedii Sportowej, Chirurgii Kolana i Artroskopii (ESA-ESSKA) 2016-2018
+
+W roku 2009 dr Roman Brzóska jako pierwszy w Polsce wykonał kostną rekonstrukcję brzegu panewki stawu ramienno-łopatkowego (przeszczep wyrostka kruczego) techniką artroskopową.
+
+Organizator i współorganizator specjalistycznych kursów dla chirurgów w dziedzinie leczenia uszkodzeń stawu barkowego, artroskopii stawu ramiennego. Kierownik naukowy Bielskich Sympozjów Naukowych w zakresie chirurgii barku.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <div class="team-photo-ph">
+            <svg viewBox="0 0 80 80"><circle cx="40" cy="28" r="18" fill="rgba(58,107,53,0.25)"/><path d="M10 76 Q10 54 40 54 Q70 54 70 76" fill="rgba(58,107,53,0.15)"/></svg>
+            <span>Zdjęcie fizjoterapeuty</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <span class="team-spec">Fizjoterapia</span>
+          <h3 class="team-name">dr Jan Kowalski</h3>
+          <p class="team-bio">Specjalista fizjoterapii ortopedycznej z wieloletnim doświadczeniem w rehabilitacji barku. Prowadzi indywidualne programy ćwiczeń i terapii manualnej. Pasjonat medycyny sportowej — pracował z zawodowymi sportowcami.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CENNIK -->
+<div class="pricing-bg" id="cennik">
+  <div class="section">
+    <div class="reveal" style="margin-bottom:38px">
+      <p class="section-tag">Cennik</p>
+      <h2 class="section-title">Przejrzyste ceny, <em>bez niespodzianek</em></h2>
+      <p class="section-lead">Wierzymy w pełną transparentność. Poniżej znajdziesz orientacyjny cennik naszych usług. Masz pytania? Zadzwoń lub napisz — chętnie pomożemy.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <p class="price-tag">Konsultacje</p>
+        <h3 class="price-title">Wizyty lekarskie</h3>
+        <ul class="price-list">
+          <li class="price-row"><span class="price-sn">Pierwsza wizyta ortopedyczna</span><span class="price-amount">350 zł</span></li>
+          <li class="price-row"><span class="price-sn">Wizyta kontrolna</span><span class="price-amount">250 zł</span></li>
+          <li class="price-row"><span class="price-sn">Konsultacja z USG barku</span><span class="price-amount">450 zł</span></li>
+          <li class="price-row"><span class="price-sn">Ocena i opis MRI</span><span class="price-amount">300 zł</span></li>
+          <li class="price-row"><span class="price-sn">Iniekcja dostawowa</span><span class="price-amount">400 zł</span></li>
+        </ul>
+        <p class="price-note">Cena zawiera dokumentację medyczną i wystawienie e-recepty.</p>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="price-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <p class="price-tag">Chirurgia małoinwazyjna</p>
+        <h3 class="price-title">Artroskopia barku</h3>
+        <ul class="price-list">
+          <li class="price-row"><span class="price-sn">Artroskopia diagnostyczna</span><span class="price-amount">4 500 zł</span></li>
+          <li class="price-row"><span class="price-sn">Naprawa stożka rotatorów</span><span class="price-amount">9 000 zł</span></li>
+          <li class="price-row"><span class="price-sn">Operacja Bankart</span><span class="price-amount">8 500 zł</span></li>
+          <li class="price-row"><span class="price-sn">Operacja Latarjet</span><span class="price-amount">11 000 zł</span></li>
+          <li class="price-row"><span class="price-sn">Dekompresja podbarkowa</span><span class="price-amount">6 000 zł</span></li>
+        </ul>
+        <p class="price-note">Cena obejmuje hospitalizację jednodniową, znieczulenie i opiekę pooperacyjną.</p>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-card-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <p class="price-tag">Fizjoterapia</p>
+        <h3 class="price-title">Rehabilitacja</h3>
+        <ul class="price-list">
+          <li class="price-row"><span class="price-sn">Pierwsza wizyta fizjo</span><span class="price-amount">200 zł</span></li>
+          <li class="price-row"><span class="price-sn">Wizyta terapeutyczna</span><span class="price-amount">160 zł</span></li>
+          <li class="price-row"><span class="price-sn">Pakiet 10 wizyt</span><span class="price-amount">1 400 zł</span></li>
+          <li class="price-row"><span class="price-sn">Rehabilitacja pooperacyjna</span><span class="price-amount">2 800 zł</span></li>
+          <li class="price-row"><span class="price-sn">Terapia manualna (60 min)</span><span class="price-amount">180 zł</span></li>
+        </ul>
+        <p class="price-note">Dostępne opcje finansowania ratalnego. Zapytaj o szczegóły podczas wizyty.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div class="kontakt-bg" id="kontakt">
+  <div class="section">
+    <div class="reveal" style="margin-bottom:40px">
+      <p class="section-tag">Kontakt i rejestracja</p>
+      <h2 class="section-title">Umów się — <em>to łatwiejsze niż myślisz</em></h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Jesteśmy tu dla Ciebie 🌿</h3>
+        <p>Skontaktuj się telefonicznie, mailowo lub wypełnij formularz. Odezwiemy się najszybciej jak to możliwe.</p>
+
+        <div class="ci-list">
+          <div class="ci-item">
+            <div class="ci-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div><p class="ci-label">Telefon</p><a href="tel:+48123456789" class="ci-value">+48 123 456 789</a></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon-wrap"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><p class="ci-label">Email</p><a href="mailto:kontakt@klinikabarku.pl" class="ci-value">kontakt@klinikabarku.pl</a></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon-wrap"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><p class="ci-label">Adres</p><p class="ci-value">ul. Emilii Plater 18a, 43-300 Bielsko-Biała</p></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><p class="ci-label">Strona</p><a href="https://www.klinikabarku.pl" class="ci-value">www.klinikabarku.pl</a></div>
+          </div>
+        </div>
+
+        <div class="hours-box">
+          <h4>Godziny przyjęć</h4>
+          <div class="hours-row"><span>Poniedziałek – Piątek</span><span>8:00 – 18:00</span></div>
+          <div class="hours-row"><span>Sobota</span><span>9:00 – 13:00</span></div>
+          <div class="hours-row"><span>Niedziela</span><span>Nieczynne</span></div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>Formularz rejestracyjny</h3>
+        <p>Wypełnij formularz, a skontaktujemy się z Tobą by ustalić termin.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imię i nazwisko</label>
+            <input type="text" placeholder="Imię i nazwisko">
+          </div>
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" placeholder="+48 000 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="nazwa@email.com">
+          </div>
+          <div class="form-group">
+            <label>Usługa</label>
+            <select>
+              <option value="">Wybierz usługę...</option>
+              <option>Konsultacja ortopedyczna</option>
+              <option>Artroskopia barku</option>
+              <option>Rekonstrukcja stożka rotatorów</option>
+              <option>Leczenie niestabilności barku</option>
+              <option>Endoprotezoplastyka</option>
+              <option>Fizjoterapia / Rehabilitacja</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full">
+            <label>Opisz swój problem (opcjonalnie)</label>
+            <textarea placeholder="Np. ból barku od 3 miesięcy, szczególnie przy podnoszeniu ręki..."></textarea>
+          </div>
+        </div>
+
+        <button class="btn-main" style="width:100%;justify-content:center;margin-top:6px;border-radius:12px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Wyślij zgłoszenie
+        </button>
+        <p style="font-size:0.76rem;color:var(--text-light);text-align:center;margin-top:10px;">Odpowiadamy w ciągu 24 godzin roboczych 🌿</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5C20 5 33 10 33 22C33 31 27 36 20 36C13 36 7 31 7 22C7 10 20 5 20 5Z" fill="rgba(168,200,158,0.5)"/>
+            <path d="M20 35L20 14" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M20 22L13 15" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M20 27L27 20" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="footer-logo-name" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:white;">Klinika Barku</div>
+          <div style="font-size:0.63rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-soft);">Centrum Medyczne Brzóska</div>
+        </div>
+      </div>
+      <p class="footer-desc">Specjalistyczna klinika chirurgii i fizjoterapii stawu barkowego. Leczymy z pasją i troską o każdego pacjenta.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Nasi specjaliści</h4>
+      <ul>
+        <li><a href="#zespol">dr hab. n. med. Roman Brzóska</a></li>
+        <li><a href="#zespol">dr Jan Kowalski</a></li>
+   
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Usługi</h4>
+      <ul>
+        <li><a href="#uslugi">Konsultacja ortopedyczna</a></li>
+        <li><a href="#uslugi">Artroskopia barku</a></li>
+        <li><a href="#uslugi">Rekonstrukcja stożka</a></li>
+        <li><a href="#uslugi">Leczenie niestabilności</a></li>
+        <li><a href="#uslugi">Fizjoterapia</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Klinika</h4>
+      <ul>
+        <li><a href="#onas">O nas</a></li>
+        <li><a href="#zespol">Nasz zespół</a></li>
+        <li><a href="#cennik">Cennik</a></li>
+        <li><a href="#objawy">Kiedy przyjść?</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+48123456789">+48 123 456 789</a></li>
+        <li><a href="mailto:kontakt@klinikabarku.pl">kontakt@klinikabarku.pl</a></li>
+        <li><a href="#">ul. Kliniczna 1, Katowice</a></li>
+        <li><a href="#">www.klinikabarku.pl</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Klinika Barku · Centrum Medyczne Brzóska</p>
+    <p class="footer-tagline">Przywracamy sprawność 🌿</p>
+    <p class="footer-copy">Polityka prywatności · RODO</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
